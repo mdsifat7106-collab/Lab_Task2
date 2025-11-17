@@ -1,0 +1,155 @@
+<html>
+<head>
+    <title>Simple Form</title>
+    <style>
+        .row {
+            margin: 15px 0;
+        }
+    </style>
+</head>
+
+<body>
+
+<form onsubmit="return checkForm()" novalidate>
+    <fieldset>
+        <legend><b>Enter Your Information</b></legend>
+
+        <!-- Username -->
+        <div class="row">
+            <label><b>Username:</b></label>
+            <input type="text" id="usernameInput">
+            <span id="usernameMsg" style="color:red;"></span>
+        </div>
+
+        <!-- Password -->
+        <div class="row">
+            <label><b>Password:</b></label>
+            <input type="password" id="passwordInput">
+            <span id="passwordMsg" style="color:red;"></span>
+        </div>
+
+        <!-- Date -->
+        <div class="row">
+            <label><b>Date of Birth:</b></label>
+            <input type="date" id="dobInput">
+            <span id="dobMsg" style="color:red;"></span>
+        </div>
+
+        <!-- Color -->
+        <div class="row">
+            <label><b>Color:</b></label>
+            <input type="color" id="colorInput">
+        </div>
+
+        <!-- Gender -->
+        <div class="row">
+            <label><b>Gender:</b></label>
+            <input type="radio" name="genderGroup" id="genderMale" value="m"> Male
+            <input type="radio" name="genderGroup" id="genderFemale" value="f"> Female
+            <span id="genderMsg" style="color:red;"></span>
+        </div>
+
+        <!-- Language -->
+        <div class="row">
+            <label><b>Lang:</b></label>
+            <input type="checkbox" id="langBn"> Bengali
+            <input type="checkbox" id="langEn"> English
+            <span id="langMsg" style="color:red;"></span>
+        </div>
+
+        <!-- Country -->
+        <div class="row">
+            <label><b>Country:</b></label>
+            <select id="countrySelect">
+                <option>India</option>
+                <option>Malaysia</option>
+                <option>Japan</option>
+                <option>Brazil</option>
+                <option>Egypt</option>
+            </select>
+        </div>
+
+        <!-- Bio -->
+        <div class="row">
+            <label><b>Bio:</b></label><br><br>
+            <textarea id="bioInput" cols="30" rows="4"></textarea>
+            <span id="bioMsg" style="color:red;"></span>
+        </div>
+
+        <input type="submit" value="Submit">
+    </fieldset>
+</form>
+
+<script>
+
+function checkForm() {
+
+    // Username
+    let usernameValue = document.getElementById("usernameInput").value;
+    let usernameMsg = document.getElementById("usernameMsg");
+    if (usernameValue === "") {
+        usernameMsg.innerHTML = "Username required";
+        return false;
+    } else {
+        usernameMsg.innerHTML = "";
+    }
+
+    // Password
+    let passwordValue = document.getElementById("passwordInput").value;
+    let passwordMsg = document.getElementById("passwordMsg");
+    if (passwordValue.length < 8) {
+        passwordMsg.innerHTML = "At least 8 characters";
+        return false;
+    } else {
+        passwordMsg.innerHTML = "";
+    }
+
+    // Date
+    let dobValue = document.getElementById("dobInput").value;
+    let dobMsg = document.getElementById("dobMsg");
+    if (dobValue === "") {
+        dobMsg.innerHTML = "Pick a date";
+        return false;
+    } else {
+        dobMsg.innerHTML = "";
+    }
+
+    // Gender
+    let genderMale = document.getElementById("genderMale").checked;
+    let genderFemale = document.getElementById("genderFemale").checked;
+    let genderMsg = document.getElementById("genderMsg");
+    if (!genderMale && !genderFemale) {
+        genderMsg.innerHTML = "Select a gender";
+        return false;
+    } else {
+        genderMsg.innerHTML = "";
+    }
+
+    // Language
+    let langBnChecked = document.getElementById("langBn").checked;
+    let langEnChecked = document.getElementById("langEn").checked;
+    let langMsg = document.getElementById("langMsg");
+    if (!langBnChecked && !langEnChecked) {
+        langMsg.innerHTML = "Select a language";
+        return false;
+    } else {
+        langMsg.innerHTML = "";
+    }
+
+    // Bio
+    let bioValue = document.getElementById("bioInput").value;
+    let bioMsg = document.getElementById("bioMsg");
+    if (bioValue === "") {
+        bioMsg.innerHTML = "Bio cannot be empty";
+        return false;
+    } else {
+        bioMsg.innerHTML = "";
+    }
+
+    return true;
+}
+
+</script>
+
+</body>
+</html>
